@@ -194,6 +194,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .om-legacy-record strong { color: #bcecff; font: 600 clamp(1.6rem, 3.2vw, 2.45rem)/1 var(--serif); }
 .om-legacy-record span { color: rgba(241,247,252,.86); font-size: .78rem; line-height: 1.45; }
 .om-legacy-signoff { margin: 22px 0 0; color: #e4f4ff; font: italic 1.05rem/1.4 var(--serif); }
+.om-family-photo { width: min(100%, 260px); margin: 12px 0 0; overflow: hidden; border: 1px solid rgba(217,239,255,.4); }
+.om-family-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.om-family-photo figcaption { padding: 5px 8px; color: #c9eaff; font-size: .5rem; letter-spacing: .2em; }
 .om-chant { position: absolute; z-index: 4; right: 0; bottom: 0; left: 0; overflow: hidden; border-block: 1px solid rgba(220,242,255,.28); color: rgba(234,247,255,.85); font-size: .62rem; letter-spacing: .24em; line-height: 30px; white-space: nowrap; }
 .om-chant-track { display: flex; width: max-content; animation: om-chant-marquee 60s linear infinite; }
 .om-chant-track span { flex: 0 0 auto; padding-right: 2em; }
@@ -409,7 +412,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   .om-claim { max-width: 42ch; font-size: clamp(.8rem, 3.2vw, .98rem); line-height: 1.42; }
   .om-life { max-width: 38ch; font-size: clamp(.92rem, 3.7vw, 1.1rem); line-height: 1.4; }
   .om-ribbon, .om-motto { font-size: .56rem; letter-spacing: .2em; }
-  .om-legacy { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; align-items: center; min-height: 0; width: 100%; padding: 9px 14px 12px; border-top: 1px solid rgba(217,239,255,.4); border-left: 0; text-shadow: 0 1px 5px rgba(0,25,55,.9); }
+  .om-legacy { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; align-items: center; min-height: 0; width: 100%; padding: 9px 14px 12px; border-top: 1px solid rgba(217,239,255,.4); border-left: 0; text-shadow: 0 1px 5px rgba(0,25,55,.9); }
   .om-legacy-kicker { grid-column: 1 / -1; grid-row: 1; margin: 0 0 5px; font-size: .54rem; }
   .om-legacy-number { grid-column: 1; grid-row: 2 / 5; margin: 0 12px 0 0; font-size: clamp(3.5rem, 15vw, 5.5rem); }
   .om-legacy-caption { grid-column: 2; grid-row: 2; max-width: none; margin: 0 0 3px; font-size: .52rem; line-height: 1.4; }
@@ -417,6 +420,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   .om-legacy-record strong { font-size: 1.3rem; }
   .om-legacy-record span { font-size: .67rem; }
   .om-legacy-signoff { grid-column: 2; grid-row: 4; margin: 3px 0 0; font-size: .86rem; }
+  .om-family-photo { grid-column: 1 / -1; grid-row: 5; width: min(100%, 260px); margin-top: 7px; }
+  .om-family-photo img { max-height: 68px; }
+  .om-family-photo figcaption { padding: 3px 6px; font-size: .44rem; }
   .om-chant { font-size: .53rem; line-height: 25px; }
   .om-audio-status { bottom: 32px; right: 8px; max-width: min(94%, 520px); padding: 5px 7px; font-size: .58rem; }
   .media-controls { right: 14px; bottom: calc(13px + var(--safe-bottom)); gap: 11px; }
