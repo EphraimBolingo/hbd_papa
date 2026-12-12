@@ -28,13 +28,13 @@
       name: 'Gama', theme: 'gama', asset: 'poupee.svg', assetClass: 'doll',
       floatingCount: 50,
       message: 'Papa, je suis ta petite dernière, et ton amour est mon plus beau repère.',
-      video: 'gama.mp4', portrait: 'gama1.webp'
+      video: 'gama.mp4', portrait: 'gama.webp', portraitOrientation: 'portrait'
     },
     gadiel: {
       name: 'Gadiel', theme: 'gadiel', asset: 'voiture.svg', assetClass: 'car',
       floatingCount: 50,
       message: 'Papa, je suis ton troisième enfant, et je suis heureux de partager ces moments avec toi.',
-      video: 'gadiel.mp4', portrait: 'gadiel1.webp'
+      video: 'gadiel.mp4', portrait: 'gadiel.webp', portraitOrientation: 'portrait'
     },
     brayan: {
       name: 'Brayan', theme: 'brayan', asset: 'ballon.svg', assetClass: 'ball',
@@ -52,7 +52,7 @@
       name: 'Précieuse', theme: 'precieux', asset: 'coeur.svg',
       floatingCount: 50,
       message: 'Je suis fière de partager ma vie avec toi, aujourd’hui et toujours.',
-      video: 'precieux.mp4'
+      video: 'precieux.mp4', portrait: 'precieuse.webp', portraitOrientation: 'portrait'
     },
     maman: {
       name: 'Kulutu', theme: 'family', video: 'maman.mp4', floatingCount: 0
