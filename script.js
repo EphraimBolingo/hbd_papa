@@ -200,7 +200,7 @@
 
   function setMusicLevel(ducked = false) {
     const master = Number(volumeInput.value);
-    if (music) music.volume = audioUnlocked && phase !== 'om' && phase !== 'complete' ? master * (ducked ? 0.12 : 0.18) : 0;
+    if (music) music.volume = audioUnlocked && phase !== 'om' && phase !== 'complete' ? master * (ducked ? 0.025 : 0.18) : 0;
     if (omAnthem) omAnthem.volume = phase === 'om' ? master * 0.34 : 0;
     if (birthdaySong) birthdaySong.volume = phase === 'complete' ? master * 0.72 : 0;
   }
