@@ -51,11 +51,11 @@
     precieux: {
       name: 'Précieuse', theme: 'precieux', asset: 'coeur.svg',
       floatingCount: 50,
-      message: 'Je suis fière de partager ma vie avec toi, aujourd’hui et toujours.',
-      video: 'precieux.mp4', portrait: 'precieuse.webp', portraitOrientation: 'portrait'
+      message: 'Mon amour, merci d’être l’homme avec qui je partage ma vie et construis notre famille. Dans les joies comme dans les épreuves, je suis heureuse d’avancer à tes côtés. Je t’aime profondément, aujourd’hui et pour toutes les années à venir.',
+      portrait: 'precieuse.webp', portraitOrientation: 'portrait'
     },
     maman: {
-      name: 'Kulutu', theme: 'family', video: 'maman.mp4', floatingCount: 0
+      name: 'Kulutu', theme: 'family', video: 'kulutu.mp4', floatingCount: 0
     }
   };
 
@@ -75,7 +75,7 @@
     { type: 'chapter', person: 'brayan', number: '02' }, { type: 'video', person: 'brayan' },
     { type: 'chapter', person: 'gadiel', number: '03' }, { type: 'video', person: 'gadiel' },
     { type: 'chapter', person: 'gama', number: '04' }, { type: 'video', person: 'gama' },
-    { type: 'chapter', person: 'precieux', number: '05' }, { type: 'video', person: 'precieux' },
+    { type: 'chapter', person: 'precieux', number: '05' },
     {
       type: 'letter', theme: 'tribute', kicker: 'Une reconnaissance immense', title: 'Nous voyons tout',
       paragraphs: [
@@ -403,7 +403,7 @@
         <h1 class="chapter-title">${person.name}</h1>
         <span class="chapter-trace" aria-hidden="true"></span>
         <p class="chapter-message">${person.message}</p>
-        <p class="chapter-watch">SA VOIX, JUSTE APRÈS</p>
+        ${person.video ? '<p class="chapter-watch">SA VOIX, JUSTE APRÈS</p>' : ''}
       </div>
     </article>`;
   }
@@ -422,7 +422,9 @@
     }
     setTheme(person.theme);
     phase = 'chapter';
-    announce(`À toi, ${person.name}. Un souvenir et son message vidéo.`);
+    announce(person.video
+      ? `À toi, ${person.name}. Un souvenir et son message vidéo.`
+      : `À toi, ${person.name}. Un message d’amour pour Guy.`);
     scheduleAutoAdvance(personKey === 'precieux' ? PRECIEUSE_CHAPTER_CARD_MS : CHAPTER_CARD_MS, nextStep);
   }
 
@@ -462,8 +464,8 @@
       : personKey === 'precieux'
         ? 'Un message de Précieuse, pour son mari.'
         : `Un message de ${person.name}, pour Papa.`;
-    const chapterNumber = ['gabriella', 'brayan', 'gadiel', 'gama', 'precieux'].indexOf(personKey);
-    const chapterLabel = chapterNumber < 0 ? 'UNE SURPRISE POUR PAPA' : `TÉMOIGNAGE  ${String(chapterNumber + 1).padStart(2, '0')} / 05`;
+    const chapterNumber = ['gabriella', 'brayan', 'gadiel', 'gama'].indexOf(personKey);
+    const chapterLabel = chapterNumber < 0 ? 'UNE SURPRISE POUR PAPA' : `TÉMOIGNAGE  ${String(chapterNumber + 1).padStart(2, '0')} / 04`;
     scene.innerHTML = `<div class="video-layout scene-content">
       <div class="video-heading-group">
         <p class="video-prelude">${chapterLabel}</p>
@@ -655,6 +657,10 @@
           <span>Le sacre européen de Marseille</span>
         </div>
         <p class="om-legacy-signoff">Son plus beau public : sa famille.</p>
+        <figure class="om-family-photo">
+          <img src="${track('famille.webp')}" alt="La famille de Guy réunie" loading="lazy" decoding="async">
+          <figcaption>TOUS ENSEMBLE</figcaption>
+        </figure>
       </aside>
       <div class="om-chant" aria-hidden="true">
         <div class="om-chant-track">
@@ -672,6 +678,11 @@
     logo.addEventListener('error', () => {
       logo.hidden = true;
       showDevelopmentHint(`Drapeau absent : ${track('drapeau.webp')}`);
+    }, { once: true });
+    const familyPhoto = $('.om-family-photo img', scene);
+    familyPhoto.addEventListener('error', () => {
+      familyPhoto.closest('.om-family-photo').hidden = true;
+      showDevelopmentHint(`Photo de famille absente : ${track('famille.webp')}`);
     }, { once: true });
     $('[data-action="retry-anthem"]', scene).addEventListener('click', startOmAnthem);
     setTheme('om');
