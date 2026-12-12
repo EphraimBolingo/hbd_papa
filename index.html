@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Une surprise familiale pour les 50 ans de Guy Shulungu, Le Boss.">
+  <title>Le Boss — 50 ans</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="film" class="film" aria-label="Une surprise pour Guy Shulungu">
+    <div id="transition-wash" class="transition-wash" aria-hidden="true"></div>
+    <div id="film-progress" class="film-progress" aria-hidden="true" hidden>
+      <span id="film-progress-label" class="film-progress-label"></span>
+      <span class="film-progress-track"><span id="film-progress-fill"></span></span>
+    </div>
+
+    <section id="stage" class="stage" aria-live="off" aria-atomic="true">
+      <div class="intro-scene">
+        <span class="intro-watermark" aria-hidden="true">50</span>
+        <div class="intro-main">
+          <div class="intro-copy-column">
+            <p class="intro-kicker"><span>01</span><span>Un film de ses enfants</span></p>
+            <h1 class="intro-name" aria-label="Guy Shulungu">
+              <span class="intro-line intro-line--name">GUY</span>
+              <span class="intro-line intro-line--surname">SHULUNGU</span>
+            </h1>
+            <p class="intro-copy"><span>Ce soir, les mots sont tous pour toi.</span><span>Joyeux 50 ans, Papa. On t’aime fort.</span></p>
+            <p class="intro-edition">Une surprise signée tes enfants</p>
+            <button id="start-button" class="button button--gold" type="button">
+              <svg class="intro-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m10 8 6 4-6 4z"></path></svg>
+              <span>Lancer le film</span>
+              <span class="intro-button-index" aria-hidden="true">01 / 17</span>
+            </button>
+          </div>
+          <figure class="intro-portrait">
+            <img src="assets/guy.webp" alt="Portrait de Guy Shulungu">
+            <span class="intro-portrait-mark" aria-hidden="true"><strong>50</strong><small>ans<br>pour toi</small></span>
+            <div class="intro-portrait-fallback" hidden>
+              <span class="intro-portrait-number">50</span>
+              <span class="intro-portrait-note">Pour toi, Papa</span>
+            </div>
+            <figcaption><span>Guy Shulungu</span><span>Le Boss · 50 ans</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="scene" class="scene" hidden></div>
+      <p id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <aside id="media-controls" class="media-controls" aria-label="Commandes de lecture" hidden>
+      <button id="pause-button" class="icon-button" type="button" aria-label="Mettre en pause" title="Mettre en pause">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+      </button>
+      <span class="control-divider" aria-hidden="true"></span>
+      <label class="volume-control" for="volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>
+        <span class="visually-hidden">Volume</span>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+      </label>
+    </aside>
+
+    <button id="next-scene-button" class="next-scene-button" type="button" aria-label="Passer à la scène suivante" title="Passer à la scène suivante" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      <span>Suivant</span>
+    </button>
+
+    <div id="dev-notice" class="dev-notice" aria-live="polite" hidden></div>
+  </main>
+</body>
+</html>
